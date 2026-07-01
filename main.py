@@ -1,7 +1,33 @@
 from fastapi import FastAPI
+from pydantic import BaseModel
 
 app = FastAPI()
 
-@app.get("/")
-def inicio():
-    return {"message": "Hola estoy aprendiendo FastAPI"} 
+lista_clientes:list[Cliente] = []
+
+class Cliente(BaseModel):
+    id: int
+    nombre: str
+    email: str
+    descripcion: str
+
+  
+ 
+
+@app.get("/clientes")
+def listar_clientes():
+    return lista_clientes      
+
+
+@app.get("/clientes/{cliente_id}")
+def listar_cliente(cliente_id: int):
+    for i, obj_cliente in enumerate(lista_clientes):
+        if obj_cliente.id == cliente_id: 
+            return obj_cliente
+    return {"error": "Cliente no encontrado"}
+
+
+@app.post("/clientes")
+def crear_cliente(datos_cliente: Cliente):   
+    lista_clientes.append(datos_cliente)
+    return datos_cliente
