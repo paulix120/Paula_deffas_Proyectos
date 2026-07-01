@@ -12,5 +12,9 @@ class ClienteCrear(ClienteBase):
 class ClienteEditar(ClienteBase):
     pass
 
+class ClienteEliminar(ClienteBase):
+    pass
+
 class Cliente(ClienteBase):
     id: int | None = None
+
