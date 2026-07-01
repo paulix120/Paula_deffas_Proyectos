@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from modelos.clientes import Cliente, ClienteCrear, ClienteEditar
-from modelos.factura import Factura, FacturaCrear, facturaEditar
+from modelos.factura import Factura, FacturaCrear, FacturaEditar
 from modelos.transacciones import Transaccion, TransaccionCrear, TransaccionEditar  
 
 
