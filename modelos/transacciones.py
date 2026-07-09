@@ -1,6 +1,5 @@
 from pydantic import BaseModel
-
-from modelos.factura import FacturaBase
+from modelos.facturas import FacturaBase
 
 class TransaccionBase(BaseModel):
     cantidad: int
